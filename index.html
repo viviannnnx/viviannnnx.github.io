@@ -1,234 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My CS180 Portfolio</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shen Xintian</title>
 <style>
-    :root {
-        --bg: #0f1114;
-        --bg-panel: #16191d;
-        --accent: #ff4655;      
-        --text: #ece8e1;
-        --text-dim: #8b8f94;
-        --line: #2a2d31;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: 'Chakra Petch', sans-serif;
-        min-height: 100vh;
-    }
-
-    body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background-image:
-            linear-gradient(var(--line) 1px, transparent 1px),
-            linear-gradient(90deg, var(--line) 1px, transparent 1px);
-        background-size: 60px 60px;
-        opacity: 0.15;
-        pointer-events: none;
-        z-index: 0;
-    }
-
-    .wrap {
-        position: relative;
-        z-index: 1;
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 80px 40px 60px;
-    }
-
-    .eyebrow {
-        font-family: 'Rajdhani', sans-serif;
-        font-weight: 600;
-        letter-spacing: 6px;
-        text-transform: uppercase;
-        color: var(--accent);
-        font-size: 14px;
-        margin: 0 0 10px;
-    }
-
-    h1 {
-        font-family: 'Rajdhani', sans-serif;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-size: 48px;
-        margin: 0 0 8px;
-        line-height: 1.05;
-    }
-
-    .subtitle {
-        color: var(--text-dim);
-        font-size: 16px;
-        margin: 0 0 50px;
-        max-width: 520px;
-    }
-
-    .project-list {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-    }
-
-    .project {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        background: var(--bg-panel);
-        border: 1px solid var(--line);
-        border-left: 3px solid transparent;
-        padding: 22px 28px;
-        text-decoration: none;
-        color: var(--text);
-        clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
-        transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
-    }
-
-    .project.disabled {
-        cursor: not-allowed;
-        opacity: 0.45;
-    }
- 
-    .project.disabled:hover {
-        border-left-color: transparent;
-        background: var(--bg-panel);
-        transform: none;
-    }
- 
-    .project.disabled .project-index:hover,
-    .project.disabled:hover .project-index {
-        color: var(--text-dim);
-    }
-
-    .project:hover,
-    .project:focus-visible {
-        border-left-color: var(--accent);
-        background: #1c1f24;
-        transform: translateX(4px);
-    }
-
-    .project-index {
-        font-family: 'Rajdhani', sans-serif;
-        font-weight: 700;
-        font-size: 34px;
-        color: var(--text-dim);
-        min-width: 56px;
-        transition: color 0.2s ease;
-    }
-
-    .project:hover .project-index {
-        color: var(--accent);
-    }
-
-    .project-title {
-        font-family: 'Rajdhani', sans-serif;
-        font-weight: 600;
-        font-size: 20px;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-    }
-
-    .project-status {
-        margin-left: auto;
-        font-size: 12px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        padding: 4px 10px;
-        border: 1px solid var(--line);
-        color: var(--text-dim);
-        white-space: nowrap;
-    }
-
-    .project-status.locked {
-        color: var(--text-dim);
-        cursor: not-allowed;
-    }
-
-    .project-status.live {
-        color: var(--accent);
-        border-color: var(--accent-dim);
-    }
-
-    footer {
-        margin-top: 60px;
-        color: var(--text-dim);
-        font-size: 13px;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-    }
-
-    @media (max-width: 600px) {
-        .wrap { padding: 50px 20px; }
-        h1 { font-size: 34px; }
-        .project { padding: 18px 18px; gap: 16px; }
-        .project-title { font-size: 16px; }
-        .project-status { display: none; } 
-    }
+:root{--bg:#fff;--ink:#222;--mute:#666;--line:#ddd;--link:#5b3cc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161618;--ink:#eee;--mute:#aaa;--line:#38383c;--link:#b6a2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161618;--ink:#eee;--mute:#aaa;--line:#38383c;--link:#b6a2ff;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 Georgia,serif}
+main{max-width:38rem;margin:auto;padding:2rem 1.25rem 4rem}
+a{color:var(--link)}nav{display:flex;gap:1.5rem;justify-content:flex-end}
+h1{text-align:center;font-size:2.2rem;margin:2.5rem 0 1rem}
+h2{font-size:1.35rem;margin:3rem 0 .5rem}
+.photo{width:11rem;height:11rem;border-radius:50%;border:1px dashed var(--mute);margin:auto;display:grid;place-items:center;color:var(--mute);object-fit:cover}
+details{border-bottom:1px solid var(--line);padding:.8rem 0}
+summary{cursor:pointer}summary b{font-size:1.15rem}
+.m{color:var(--mute)}
+.media{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.slot{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);aspect-ratio:16/9;border:1px dashed var(--mute)}
+.slot>*{grid-area:1/1;place-self:center;color:var(--mute);font-size:.75rem;overflow-wrap:anywhere}
+.slot>img{width:100%;height:100%;object-fit:contain;background:var(--bg)}
+.gif{grid-column:1/-1}
 </style>
 </head>
 <body>
+<main>
+<nav><a href="https://github.com/viviannnnx">GitHub</a><a href="https://www.linkedin.com/in/xintian-shen-vivian/">LinkedIn</a><a href="mailto:xshen009@e.ntu.edu.sg">Contact me</a></nav>
+<h1> Shen Xintian</h1>
+<p>Hi! I’m a student at Nanyang Technological University, currently exchanging in UC Berkeley and I like playing and making games!</p>
+<p>I enjoy both sides of it: coming up with how a mechanic should work, then getting (or at least trying to get) it to actually work with the help of Youtube and weird ideas. I mostly use Unity and C#, and I’m currently trying to learn Unreal.</p>
 
-<div class="wrap">
+<h2>Games I've worked on</h2>
 
-    <p class="eyebrow">CS 180 &mdash; Intro to Computer Vision and Computational Photography</p>
-    <h1>Xintian's Portfolio</h1>
+<details>
+<summary><b>Stab in the Dark</b> <span class="m">(team, Unity, Nov 2026)</span><br>A maze game where you slowly lose your vision.</summary>
+<p><a href="https://the-cyber-striker.itch.io/stab-in-the-dark">Play it on itch.io</a></p>
+<div class="slot gif"><span>stab.png</span><img src="stab.png" alt="Stab screenshot" onerror="this.remove()"></div>
+<p>I worked on the inventory system (collection and consumption) with all the items, most of the UI and the map tiling. I also greatly contributed to the design documentations.</p>
+<p>My favourite mechanism I created was the eyeballs. One gives back half your vision, one freezes it for 10 seconds, one blinds you for 5 seconds and then restores all of it, and one does nothing. Blind yourself, wait, then freeze, and you keep full vision for 10 seconds. Freeze too early and you’re stuck in the dark until you find another eyeball.</p>
+<p>Future Plans: I’d fix bugs and make the vision, combat and exploring feel more connected.</p>
+</details>
 
-    <div class="project-list">
-
-        <a class="project" href="./0/index.html">
-            <span class="project-index">00</span>
-            <span class="project-title">Becoming Friends with Your Camera</span>
-            <span class="project-status live">Complete</span>
-        </a>
-        <a class="project" href="./1/index.html">
-            <span class="project-index">01</span>
-            <span class="project-title">Images of the Russian Empire — Colorizing the Prokudin-Gorskii Photo Collection</span>
-            <span class="project-status live">Complete</span>
-        </a>
-
-        <a class="project" href="./2/index.html">
-            <span class="project-index">02</span>
-            <span class="project-title">Fun with Filters and Frequencies</span>
-            <span class="project-status live">Completed</span>
-        </a>
-
-        <a class="project" href="./3/index.html">
-            <span class="project-index">03</span>
-            <span class="project-title">Fun with Diffusion Models</span>
-            <span class="project-status live">Completed</span>
-        </a>
-
-        <a class="project" href="./4/index.html">
-            <span class="project-index">04</span>
-            <span class="project-title">(Auto)stitching and Photo Mosaics</span>
-            <span class="project-status locked">Stay tuned</span>
-        </a>
-
-        <div class="project disabled" aria-disabled="true">
-            <span class="project-index">05</span>
-            <span class="project-title">Final Project</span>
-            <span class="project-status locked">Stay tuned</span>
-        </div>
-
-    </div>
-
-    <footer>Fall 2026</footer>
-
+<details>
+<summary><b>Fuel Up</b> <span class="m">(team, Unity, Sept 2026)</span><br>A hot air balloon “unsimulator” with two sides to manage.</summary>
+<div class="media">
+<div class="slot gif"><span>fuel-up.gif</span><img src="fuel-up.gif" alt="Fuel Up gameplay" onerror="this.remove()"></div>
+<div class="slot gif"><span>fuel-up-1.png</span><img src="fuel-up-1.png" alt="Fuel Up screenshot 1" onerror="this.remove()"></div>
 </div>
+<p>I made the whole left side: moving around, interacting, sandbags, fuel, the fire extinguisher and the tutorial. I also connected it to the balloon on the right.</p>
+<p>The balloon leans towards the heavier side. Fuel drops by 1 every 5 seconds. Below 10 the fire dims, when it runs out you fall, and above 20 random fires break out.</p>
+<p>Future Plans: It’s pretty hard to win right now, so I’d like to add difficulty modes.</p>
+</details>
 
+<details>
+<summary><b>Fate’s Spin</b> <span class="m">(solo, Unity, Sept 2025)</span><br>Roulette meets deckbuilding.</summary>
+<div class="media">
+<div class="slot gif"><span>fates-spin.gif</span><img src="fates-spin.gif" alt="Fate’s Spin gameplay" onerror="this.remove()"></div>
+<div class="slot"><span>fates-spin-1.png</span><img src="fates-spin-1.png" alt="Fate’s Spin screenshot 1" onerror="this.remove()"></div>
+<div class="slot"><span>fates-spin-2.png</span><img src="fates-spin-2.png" alt="Fate’s Spin screenshot 2" onerror="this.remove()"></div>
+<div class="slot"><span>fates-spin-3.png</span><img src="fates-spin-3.png" alt="Fate’s Spin screenshot 3" onerror="this.remove()"></div>
+</div>
+<p>You bet on a roulette board and use cards to tilt the odds, aiming to earn enough to buy your freedom. I built the board (chip placement uses collision detection), the card effects (calculated after each spin) and tooltips showing each payout. The art was made with AI assistance.</p>
+<p>Future Plans: I will be reworking the game with my own art assets and making the gameplay smoother with more appropriate timings and cost mechanisms.</p>
+
+</details>
+
+<details>
+<summary><b>Project Icarus</b> <span class="m">(solo, Unity, Aug 2025)</span><br>A one-button rhythm fighting game.</summary>
+<div class="media">
+<div class="slot gif"><span>icarus.gif</span><img src="icarus.gif" alt="Project Icarus gameplay" onerror="this.remove()"></div>
+<div class="slot"><span>icarus-1.png</span><img src="icarus-1.png" alt="Project Icarus screenshot 1" onerror="this.remove()"></div>
+<div class="slot"><span>icarus-2.png</span><img src="icarus-2.png" alt="Project Icarus screenshot 2" onerror="this.remove()"></div>
+<div class="slot"><span>icarus-3.png</span><img src="icarus-3.png" alt="Project Icarus screenshot 3" onerror="this.remove()"></div>
+<div class="slot gif"><span>icarus-2.gif</span><img src="icarus-2.gif" alt="Project Icarus gameplay2" onerror="this.remove()"></div>
+</div>
+<p>Press Space to attack on the beat. One level has you jumping at enemies and another has you firing arrows.</p>
+<p>I created this game because I played Kid Icarus: Uprising as a child on the 3DS and I really loved this character and thought it was quite sad there were no more Kid Icarus games. </p>
+<p>Honestly, I built the timing naively. I counted the beats by hand, spawned each enemy early enough to arrive on time, and used a physical collision with a purple line to decide hits.</p>
+<p>Future Plans: I’d redo it so hits are judged against the song’s playback time with an early and late window, and the line is only a visual guide. </p>
+</details>
+
+<h2>Ideas I’m working on</h2>
+
+<details>
+<summary><b>On the Surface</b> <span class="m">(building in Unreal Engine 5)</span><br>A young demi-bat tries to find her way home.</summary>
+<p>You switch between human form, which can talk to people, and bat form, which is faster and uses echolocation. Different materials sound different, and you keep track of discoveries with a recorder, camera and journal.</p>
+<p>Completion Goal: Feb 2027</p>
+</details>
+
+<details>
+<summary><b>Journey Through the Realms</b> <span class="m">(concept)</span><br>Figure out a board game’s rules by watching it.</summary>
+<p>A fallen heavenly scholar is trying to get home through the Ghost, Mortal and Heavenly realms. They play a board game with slightly differing rules between realms. You watch characters play, work out the hidden rules, then challenge each realm’s lord to get a clue for the journey home.</p>
+<p>Completion Goal: May 2027</p>
+</details>
+
+
+<h2>Games I play</h2>
+<ul>
+<li>Mobile Legends: Bang Bang <span class="m">3,000 hours</span></li>
+<li>Valorant <span class="m">2,000 hours</span></li>
+<li>League of Legends: Wild Rift <span class="m">40 hours</span></li>
+<li>Big Walk <span class="m">12 hours</span></li>
+<li>Overcooked <span class="m">10 hours</span></li>
+</ul>
+</main>
 </body>
 </html>
